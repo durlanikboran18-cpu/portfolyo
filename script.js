@@ -5,15 +5,17 @@
     { name: 'Hakkımda', sub: 'Geçmişim ve hedeflerim', r: 'I', color: '#8c2736', go: 2 },
     { name: 'Projeler', sub: 'Web, C analizi ve oyun', r: 'II', color: '#1c4b78', go: 3 },
     { name: 'Yetenekler', sub: 'Kodlama, matematik ve diller', r: 'III', color: '#9c6a17', go: 4 },
-    { name: 'İletişim', sub: 'E-posta, GitHub, LinkedIn', r: 'IV', color: '#215953', go: 5 }
+    { name: 'İletişim', sub: 'E-posta, GitHub, LinkedIn', r: 'IV', color: '#215953', go: 5 },
+    { name: 'Güncel Proje', sub: 'PitchLab · Projeden örnek', r: 'V', color: '#0f6b4a', go: 6 }
   ];
 
   const projects = [
     {
-      t: 'Futbol web sitesi',
+      t: 'Futbol web sitesi (PitchLab)',
       d: 'Futbol ve futbolcular üzerine kendi web sitemi geliştiriyorum; tamamlandığında yayınlamayı planlıyorum.',
       tags: ['HTML', 'CSS', 'JavaScript'],
-      status: 'Geliştiriliyor'
+      status: 'Geliştiriliyor',
+      previewGo: 6
     },
     {
       t: 'C ile matematiksel analiz',
@@ -46,7 +48,17 @@
     { i: 'in', t: 'LinkedIn', s: 'Nahit Boran Durlanık', h: 'https://www.linkedin.com/in/nahit-boran-durlan%C4%B1k-46b4552a1' }
   ];
 
-  const labels = ['Kapak', 'İçindekiler', 'Bölüm I · Hakkımda', 'Bölüm II · Projeler', 'Bölüm III · Yetenekler', 'Bölüm IV · İletişim', 'Son'];
+  const labels = [
+    'Kapak',
+    'İçindekiler',
+    'Bölüm I · Hakkımda',
+    'Bölüm II · Projeler',
+    'Bölüm III · Yetenekler',
+    'Bölüm IV · İletişim',
+    'Bölüm V · Güncel Proje',
+    'Son'
+  ];
+
   const themes = [
     { tint: 'radial-gradient(circle at 50% 42%, rgba(28, 42, 62, .48), rgba(10, 13, 19, .9))', glow: 'rgba(96, 165, 250, .25)', bar: '#93c5fd', p: '147,197,253' },
     { tint: 'radial-gradient(circle at 50% 42%, rgba(34, 38, 46, .52), rgba(11, 13, 18, .9))', glow: 'rgba(210, 214, 224, .2)', bar: '#18181b', p: '215,220,230' },
@@ -54,14 +66,24 @@
     { tint: 'radial-gradient(circle at 40% 40%, rgba(24, 68, 112, .58), rgba(10, 15, 24, .92))', glow: 'rgba(42, 112, 180, .35)', bar: '#1c4b78', p: '125,188,248' },
     { tint: 'radial-gradient(circle at 40% 40%, rgba(124, 84, 20, .55), rgba(18, 15, 10, .92))', glow: 'rgba(196, 136, 36, .32)', bar: '#9c6a17', p: '240,196,105' },
     { tint: 'radial-gradient(circle at 40% 40%, rgba(26, 82, 76, .56), rgba(10, 18, 17, .92))', glow: 'rgba(48, 140, 130, .33)', bar: '#215953', p: '110,214,202' },
+    { tint: 'radial-gradient(circle at 40% 40%, rgba(16, 107, 74, .58), rgba(7, 18, 14, .94))', glow: 'rgba(16, 185, 129, .36)', bar: '#10b981', p: '52,211,153' },
     { tint: 'radial-gradient(circle at 50% 40%, rgba(25, 38, 56, .6), rgba(9, 12, 18, .94))', glow: 'rgba(110, 165, 240, .28)', bar: '#e2e8f0', p: '165,198,245' }
   ];
-  const tabs = [['Giriş', 1], ['Hakkımda', 2], ['Projeler', 3], ['Yetenekler', 4], ['İletişim', 5]];
+
+  const tabs = [
+    ['Giriş', 1],
+    ['Hakkımda', 2],
+    ['Projeler', 3],
+    ['Yetenekler', 4],
+    ['İletişim', 5],
+    ['Örnek', 6]
+  ];
 
   const $ = s => document.querySelector(s);
   const dev = $('#dev'), screen = $('#screen'), track = $('#track');
   const slides = [...track.children], N = slides.length;
   const tabWrap = $('#tabs'), tabPill = $('#tabPill'), progress = $('#progress');
+  const lightbox = $('#lightbox');
 
   // ---- DOM OLUŞTURMA ----
   $('#toc').innerHTML = chapters.map((c, i) => `
@@ -81,7 +103,10 @@
         ${p.status ? `<span class="live-badge">${p.status}</span>` : ''}
       </div>
       <p>${p.d}</p>
-      <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      <div class="item-foot">
+        <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        ${p.previewGo ? `<button class="jump-link" data-go="${p.previewGo}" type="button">Örneği Gör →</button>` : ''}
+      </div>
     </article>`).join('');
 
   $('#skills').innerHTML = skills.map(s => `
@@ -133,6 +158,29 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
+
+  // ---- LIGHTBOX (TAM EKRAN PROJE ÖNİZLEME) ----
+  function setLightbox(open) {
+    lightbox.classList.toggle('open', open);
+    lightbox.setAttribute('aria-hidden', String(!open));
+  }
+  const openLbBtn = $('#openLightbox');
+  if (openLbBtn) {
+    openLbBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setLightbox(true);
+    });
+    openLbBtn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setLightbox(true);
+      }
+    });
+  }
+  $('#closeLightbox').addEventListener('click', () => setLightbox(false));
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) setLightbox(false);
+  });
 
   // ---- BOYUTLANDIRMA & SEKME HAPI ----
   let cur = 0, port = false;
@@ -218,8 +266,9 @@
   let sx = null, sy = null, dx = 0, t0 = 0, moved = false, axis = null, w = 1;
 
   screen.addEventListener('pointerdown', e => {
+    if (lightbox.classList.contains('open')) return;
     if (e.button > 0) return;
-    if (e.target.closest('button, a')) return;
+    if (e.target.closest('button, a, .preview-frame')) return;
     sx = e.clientX; sy = e.clientY;
     dx = 0; t0 = performance.now();
     moved = false; axis = null;
@@ -257,7 +306,7 @@
       else show();
       return;
     }
-    if (e.target.closest('a, button, .item, .grp, .facts div, .j-step')) return;
+    if (e.target.closest('a, button, .item, .grp, .facts div, .j-step, .preview-frame, .showcase-stats')) return;
     if (cur === 0) { go(1); return; }
     const r = screen.getBoundingClientRect();
     go(cur + (e.clientX > r.left + r.width / 2 ? 1 : -1));
@@ -297,18 +346,23 @@
 
   // ---- KLAVYE & FARE TEKERLEĞİ ----
   addEventListener('keydown', e => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') setLightbox(false);
+      return;
+    }
     if (e.key === 'ArrowRight') go(cur + 1);
     else if (e.key === 'ArrowLeft') go(cur - 1);
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(N - 1);
-    else if (/^[1-6]$/.test(e.key)) go(+e.key);
+    else if (/^[1-7]$/.test(e.key)) go(+e.key);
   });
 
   let wl = 0;
   addEventListener('wheel', e => {
+    if (lightbox.classList.contains('open')) return;
     const pad = e.target.closest('.pad');
     if (pad && pad.scrollHeight > pad.clientHeight + 4 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      return; // içerik dikey kaydırılabiliyorsa sayfa değiştirme
+      return;
     }
     const now = Date.now();
     if (now - wl < 620) return;
@@ -323,7 +377,7 @@
   if (!reducedMotion) {
     let tx = 0, ty = 0;
     addEventListener('pointermove', e => {
-      if (port || e.pointerType !== 'mouse' || screen.classList.contains('drag')) return;
+      if (port || e.pointerType !== 'mouse' || screen.classList.contains('drag') || lightbox.classList.contains('open')) return;
       const nx = (e.clientX / innerWidth - 0.5) * 2;
       const ny = (e.clientY / innerHeight - 0.5) * 2;
       ty = nx * 2.2;
