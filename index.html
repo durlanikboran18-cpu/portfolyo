@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nahit Boran Durlanık · Portfolyo</title>
+  <meta name="description" content="Nahit Boran Durlanık — Matematikten koda uzanan kişisel portfolyo sitesi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Atmosferik Arka Plan -->
+  <div id="bgimg" aria-hidden="true"></div>
+  <div id="tint" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <!-- Üst Başlık -->
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <b>Nahit Boran Durlanık</b>
+    </div>
+    <div class="header-meta">
+      <span class="pill-meta">Portfolyo · 2026</span>
+    </div>
+  </header>
+
+  <!-- Tablet Gövdesi -->
+  <div id="stage">
+    <div id="dev">
+      <div class="bezel-sheen" aria-hidden="true"></div>
+      <div class="screen locked" id="screen">
+        <!-- İnce İlerleme Çizgisi -->
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <!-- Bildirim (Toast) -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <!-- Durum Çubuğu -->
+        <div class="sb">
+          <span id="sbl">--:--</span>
+          <span class="sb-mid" id="sbm">PORTFOLYO</span>
+          <span id="sbr">
+            <span class="bat-pct">%100</span>
+            <svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true">
+              <path d="M7.5 2.5c2 0 3.8.8 5.1 2.1l1.1-1.1A8.7 8.7 0 0 0 7.5 1 8.7 8.7 0 0 0 1.3 3.5l1.1 1.1A7.2 7.2 0 0 1 7.5 2.5zm0 3c1.2 0 2.2.5 3 1.2l1.1-1.1a5.8 5.8 0 0 0-8.2 0l1.1 1.1c.8-.7 1.8-1.2 3-1.2zm0 3 1.5 1.5L7.5 11 6 9.5z" fill="currentColor"/>
+            </svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true">
+              <rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".55"/>
+              <rect x="2" y="2" width="18" height="8" rx="1.6" fill="currentColor"/>
+              <rect x="22.5" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".55"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Slayt Alanı -->
+        <div class="track" id="track">
+
+          <!-- 0: Kilit Ekranı / Kapak -->
+          <section class="slide lock" data-sb="ll">
+            <div class="lock-bg" aria-hidden="true"></div>
+            <div class="shade" aria-hidden="true"></div>
+            <div class="clock">
+              <div class="d" id="date"></div>
+              <div class="t" id="time">--:--</div>
+            </div>
+            <div class="who">
+              <div class="cover-badge">
+                <span class="pulse-dot"></span>
+                Ankara · Matematik &amp; Yazılım
+              </div>
+              <h1>Nahit Boran Durlanık</h1>
+              <p>Matematikten koda bir hikaye</p>
+              <button class="unlock-cta" data-go="1" type="button">
+                <span>Portföyü Aç</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="unlock">
+              <span class="shimmer-text">Açmak için kaydırın ya da dokunun</span>
+            </div>
+          </section>
+
+          <!-- 1: İçindekiler / Önsöz -->
+          <section class="slide two" data-sb="dd">
+            <div class="pane paper toc">
+              <div class="pad">
+                <div class="eyebrow rv">00 · DİZİN</div>
+                <h2 class="rv">İçindekiler</h2>
+                <ol class="rv" id="toc"></ol>
+                <p class="note rv">Kaydırın, dokunun ya da klavyedeki ok tuşlarını kullanın.</p>
+              </div>
+            </div>
+            <div class="pane paper preface" style="--kc:var(--ink)">
+              <div class="pad">
+                <div class="profile-chip rv">
+                  <img src="images/bg.jpg" alt="Nahit Boran Durlanık" class="avatar">
+                  <div>
+                    <strong>Nahit Boran Durlanık</strong>
+                    <span>Bilgisayar Programcılığı · OSTİM Teknik</span>
+                  </div>
+                </div>
+                <h3 class="rv">Önsöz</h3>
+                <p class="rv lead">Merhabalar, ismim Nahit Boran. Bu sayfalarda size kendi geçmişimden, üzerinde çalıştığım projelerden, bildiklerimden ve bana nasıl ulaşabileceğinizden bahsedeceğim.</p>
+                <p class="rv">Her bölüm hikayenin bir parçası. Başlamak için sola kaydırabilir ya da aşağıdaki düğmeyle doğrudan yolculuğa çıkabilirsiniz.</p>
+                <div class="preface-actions rv">
+                  <button class="action-pill" data-go="2" type="button">
+                    Hikayeye Başla
+                    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2: Hakkımda -->
+          <section class="slide" data-sb="ld">
+            <div class="pane panel p1">
+              <div class="panel-grid" aria-hidden="true"></div>
+              <div class="panel-glow" aria-hidden="true"></div>
+              <div class="big" aria-hidden="true">I</div>
+              <div class="pad">
+                <div class="no rv"><span>Bölüm I</span><span class="step-idx">01 / 04</span></div>
+                <div>
+                  <h2 class="rv">Hakkımda</h2>
+                  <p class="tag rv">Hikayenin başladığı yer</p>
+                </div>
+              </div>
+            </div>
+            <div class="pane paper" style="--kc:var(--c1)">
+              <div class="pad">
+                <div class="eyebrow rv">BİYOGRAFİ</div>
+                <h3 class="rv">Ben kimim?</h3>
+                <p class="rv lead">Liseyi Büyük Kolej'de okudum. İlk üniversite tercihim TED Üniversitesi Matematik bölümü oldu; beşinci yılımda bölüm ve okul değiştirerek OSTİM Teknik Üniversitesi Bilgisayar Programcılığı'na geçtim.</p>
+                <p class="rv">Oyun ve uygulama tasarlamak, kod yazmak ve bilgisayar donanımı ilgi alanlarım. Kendimi web sitesi tasarımında geliştiriyorum ve en çok yapay zeka alanına yönelmek istiyorum.</p>
+
+                <div class="journey rv" aria-label="Eğitim yolculuğu">
+                  <div class="j-step"><span>Lise</span><b>Büyük Kolej</b></div>
+                  <div class="j-step"><span>Matematik</span><b>TED Üni.</b></div>
+                  <div class="j-step active"><span>Yazılım</span><b>OSTİM Teknik</b></div>
+                </div>
+
+                <div class="facts rv">
+                  <div><span>Şehir</span><b>Ankara</b></div>
+                  <div><span>Eğitim</span><b>OSTİM Teknik Üni.</b></div>
+                  <div><span>Deneyim</span><b>Calculus özel ders</b></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3: Projeler -->
+          <section class="slide" data-sb="ld">
+            <div class="pane panel p2">
+              <div class="panel-grid" aria-hidden="true"></div>
+              <div class="panel-glow" aria-hidden="true"></div>
+              <div class="big" aria-hidden="true">II</div>
+              <div class="pad">
+                <div class="no rv"><span>Bölüm II</span><span class="step-idx">02 / 04</span></div>
+                <div>
+                  <h2 class="rv">Projeler</h2>
+                  <p class="tag rv">Üzerinde çalıştığım işler</p>
+                </div>
+              </div>
+            </div>
+            <div class="pane paper" style="--kc:var(--c2)">
+              <div class="pad">
+                <div class="eyebrow rv">SEÇİLİ ÇALIŞMALAR</div>
+                <h3 class="rv">Projelerim</h3>
+                <div class="list rv" id="projects"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4: Yetenekler -->
+          <section class="slide" data-sb="ld">
+            <div class="pane panel p3">
+              <div class="panel-grid" aria-hidden="true"></div>
+              <div class="panel-glow" aria-hidden="true"></div>
+              <div class="big" aria-hidden="true">III</div>
+              <div class="pad">
+                <div class="no rv"><span>Bölüm III</span><span class="step-idx">03 / 04</span></div>
+                <div>
+                  <h2 class="rv">Yetenekler</h2>
+                  <p class="tag rv">Araçlar ve uzmanlık</p>
+                </div>
+              </div>
+            </div>
+            <div class="pane paper" style="--kc:var(--c3)">
+              <div class="pad">
+                <div class="eyebrow rv">TEKNİK &amp; AKADEMİK</div>
+                <h3 class="rv">Bildiklerim</h3>
+                <div class="groups rv" id="skills"></div>
+                <div class="code-note rv">
+                  <span class="code-prompt">&gt;</span>
+                  <span>Python kütüphanelerini kullanarak bir web sitesine veri aktarımı yaptım.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5: İletişim -->
+          <section class="slide" data-sb="ld">
+            <div class="pane panel p4">
+              <div class="panel-grid" aria-hidden="true"></div>
+              <div class="panel-glow" aria-hidden="true"></div>
+              <div class="big" aria-hidden="true">IV</div>
+              <div class="pad">
+                <div class="no rv"><span>Bölüm IV</span><span class="step-idx">04 / 04</span></div>
+                <div>
+                  <h2 class="rv">İletişim</h2>
+                  <p class="tag rv">Birlikte çalışalım</p>
+                </div>
+              </div>
+            </div>
+            <div class="pane paper" style="--kc:var(--c4)">
+              <div class="pad">
+                <div class="eyebrow rv">BAĞLANTI KURUN</div>
+                <h3 class="rv">Bana ulaşın</h3>
+                <div class="links rv" id="contact"></div>
+                <div class="location-bar rv">
+                  <span class="status-dot"></span>
+                  <span>Ankara, Türkiye · Yeni projelere ve iş birliklerine açık</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6: Son -->
+          <section class="slide end" data-sb="ll">
+            <div class="panel-grid" aria-hidden="true"></div>
+            <div class="end-glow" aria-hidden="true"></div>
+            <div class="end-inner">
+              <div class="eyebrow end-eyebrow rv">FİNAL</div>
+              <h2 class="rv">Son</h2>
+              <p class="rv">…ama hikaye devam ediyor.</p>
+              <div class="end-actions rv">
+                <button class="btn primary" id="restart" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Baştan başla
+                </button>
+                <button class="btn ghost" data-go="5" type="button">İletişime geç</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Alt Sekme Çubuğu -->
+        <div class="tabs" id="tabs" role="tablist" aria-label="Bölümler">
+          <div class="tab-pill" id="tabPill" aria-hidden="true"></div>
+        </div>
+        <div class="homebar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alt Dış Navigasyon -->
+  <nav aria-label="Sayfa gezintisi">
+    <button id="prev" type="button" aria-label="Önceki ekran">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="nav-center">
+      <div id="label">Kapak</div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <button id="next" type="button" aria-label="Sonraki ekran">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
